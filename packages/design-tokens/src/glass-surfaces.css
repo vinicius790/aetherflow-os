@@ -1,0 +1,232 @@
+/* ============================================================================
+   AETHERFLOW OCEANIC & LIQUID GLASS SURFACES (Ref: DA800378 LUMEN + 189F90EE)
+   Multi-layer oceanic glassmorphism, Fresnel specular rims & SVG refraction
+   ============================================================================ */
+
+:root {
+  --glass-bg-base: rgba(255, 255, 255, 0.72);
+  --glass-bg-elevated: rgba(255, 255, 255, 0.84);
+  --glass-bg-deep: rgba(241, 245, 249, 0.64);
+  --glass-rim-top: rgba(255, 255, 255, 0.95);
+  --glass-rim-side: rgba(148, 163, 184, 0.28);
+  --glass-rim-bottom: rgba(15, 23, 42, 0.08);
+  --glass-caustic-a: rgba(34, 211, 238, 0.14);
+  --glass-caustic-b: rgba(255, 93, 77, 0.08);
+  --glass-blur: 18px;
+  --glass-saturate: 135%;
+}
+
+[data-theme="skeuo-atelier"] {
+  --glass-bg-base: rgba(238, 233, 225, 0.74);
+  --glass-bg-elevated: rgba(245, 240, 233, 0.86);
+  --glass-bg-deep: rgba(215, 206, 194, 0.65);
+  --glass-rim-top: rgba(255, 255, 255, 0.86);
+  --glass-rim-side: rgba(120, 110, 97, 0.22);
+  --glass-rim-bottom: rgba(45, 38, 28, 0.14);
+  --glass-caustic-a: rgba(16, 185, 129, 0.12);
+  --glass-caustic-b: rgba(255, 255, 255, 0.26);
+  --glass-blur: 18px;
+  --glass-saturate: 120%;
+}
+
+[data-theme="oceanic-glass"] {
+  --glass-bg-base: rgba(13, 42, 56, 0.52);
+  --glass-bg-elevated: rgba(16, 54, 72, 0.64);
+  --glass-bg-deep: rgba(5, 20, 30, 0.72);
+  --glass-rim-top: rgba(255, 255, 255, 0.34);
+  --glass-rim-side: rgba(148, 226, 232, 0.22);
+  --glass-rim-bottom: rgba(4, 14, 22, 0.55);
+  --glass-caustic-a: rgba(34, 211, 238, 0.22);
+  --glass-caustic-b: rgba(14, 165, 233, 0.18);
+  --glass-blur: 26px;
+  --glass-saturate: 150%;
+}
+
+/* Camada base de vidro oceânico translúcido (Ref: 189F90EE Admin V2) */
+.glass-oceanic-layer {
+  position: relative;
+  background:
+    radial-gradient(120% 90% at 10% 0%, var(--glass-caustic-a), transparent 55%),
+    radial-gradient(90% 80% at 95% 100%, var(--glass-caustic-b), transparent 60%),
+    var(--glass-bg-base);
+  border: 1px solid var(--glass-rim-side);
+  border-radius: var(--radius-card, 22px);
+  box-shadow:
+    0 20px 44px rgba(0, 8, 16, 0.36),
+    inset 0 1px 0 var(--glass-rim-top),
+    inset 0 -1px 0 var(--glass-rim-bottom);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  transition:
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.glass-oceanic-elevated {
+  position: relative;
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.12) 0%, transparent 42%),
+    var(--glass-bg-elevated);
+  border: 1px solid var(--glass-rim-top);
+  border-radius: var(--radius-card, 22px);
+  box-shadow:
+    0 24px 56px rgba(0, 12, 24, 0.48),
+    0 0 28px rgba(34, 211, 238, 0.14),
+    inset 0 1.5px 0 var(--glass-rim-top),
+    inset 0 -1px 0 var(--glass-rim-bottom);
+  backdrop-filter: blur(calc(var(--glass-blur) + 4px)) saturate(160%);
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 4px)) saturate(160%);
+}
+
+.glass-oceanic-recessed {
+  background: var(--glass-bg-deep);
+  border: 1px solid var(--glass-rim-bottom);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 2px 8px rgba(0, 0, 0, 0.38),
+    0 1px 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Specular Border Fresnel direcional (borda luminosa 1px com gradiente de incidência) */
+.glass-specular-border {
+  position: relative;
+  isolation: isolate;
+}
+
+.glass-specular-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(165, 243, 252, 0.28) 32%,
+    rgba(34, 211, 238, 0.08) 65%,
+    rgba(255, 255, 255, 0.24) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Refração Liquid Glass acoplada ao filtro SVG #aether-liquid-refraction
+   (definido em LiquidGlassRefractionDefs.tsx). O filtro atua apenas na camada
+   óptica de fundo para preservar nitidez absoluta da tipografia de telemetria. */
+.glass-liquid-refraction {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.glass-liquid-refraction::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at 22% 18%,
+    rgba(165, 243, 252, 0.18),
+    rgba(14, 165, 233, 0.06) 45%,
+    transparent 75%
+  );
+  filter: url(#aether-liquid-refraction);
+  opacity: 0.72;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glass-liquid-refraction > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Brilho cáustico dinâmico ao passar o ponteiro */
+.glass-caustic-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-caustic-sheen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(165, 243, 252, 0.16) 46%,
+    rgba(255, 255, 255, 0.22) 50%,
+    rgba(165, 243, 252, 0.12) 54%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.glass-caustic-sheen:hover::before {
+  transform: translateX(120%);
+}
+
+/* Superfície da Sidebar Escultural Curva LUMEN (Ref: DA800378) */
+.glass-curved-rail {
+  background:
+    radial-gradient(110% 45% at 0% 18%, rgba(34, 211, 238, 0.22), transparent 65%),
+    radial-gradient(90% 40% at 100% 82%, rgba(99, 102, 241, 0.18), transparent 60%),
+    linear-gradient(172deg, rgba(10, 34, 48, 0.84) 0%, rgba(5, 18, 28, 0.92) 100%);
+  border: 1px solid rgba(148, 226, 232, 0.24);
+  box-shadow:
+    0 24px 60px rgba(0, 6, 14, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(28px) saturate(155%);
+  -webkit-backdrop-filter: blur(28px) saturate(155%);
+}
+
+/* Cristal prismático iridiscente para widgets BULLETIN / NOTICE (Ref: DA800378) */
+.glass-crystal-prism {
+  background:
+    linear-gradient(135deg, rgba(165, 180, 252, 0.22) 0%, rgba(34, 211, 238, 0.18) 50%, rgba(15, 23, 42, 0.85) 100%);
+  border: 1px solid rgba(165, 243, 252, 0.34);
+  box-shadow:
+    0 14px 32px rgba(2, 10, 24, 0.5),
+    0 0 22px rgba(99, 102, 241, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+}
+
+/* Pílula de telemetria refrativa para status badges e command bars */
+.glass-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--glass-rim-top);
+  box-shadow:
+    0 4px 14px rgba(0, 8, 16, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-oceanic-layer,
+  .glass-caustic-sheen::before {
+    transition: none !important;
+  }
+  .glass-caustic-sheen:hover::before {
+    transform: none !important;
+  }
+  .glass-liquid-refraction::after {
+    filter: none !important;
+  }
+}

@@ -1,0 +1,66 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  scrape_timeout: 10s
+  external_labels:
+    cluster: aetherflow-dc-twin
+    environment: production
+
+rule_files:
+  - alerts.yml
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets:
+          - localhost:9090
+
+  - job_name: aetherflow-api
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - aetherflow-api:8000
+          - api:8000
+        labels:
+          service: aetherflow-api
+
+  - job_name: aetherflow-dcgm-exporter
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - dcgm-exporter:9400
+        labels:
+          telemetry_source: nvidia-dcgm
+
+  - job_name: aetherflow-kepler
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - kepler-exporter:9102
+        labels:
+          telemetry_source: cncf-kepler
+
+  - job_name: kubernetes-pods-annotated
+    kubernetes_sd_configs:
+      - role: pod
+    relabel_configs:
+      - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_scrape]
+        action: keep
+        regex: "true"
+      - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_path]
+        action: replace
+        target_label: __metrics_path__
+        regex: (.+)
+      - source_labels: [__address__, __meta_kubernetes_pod_annotation_prometheus_io_port]
+        action: replace
+        regex: ([^:]+)(?::\d+)?;(\d+)
+        replacement: $1:$2
+        target_label: __address__
+      - action: labelmap
+        regex: __meta_kubernetes_pod_label_(.+)
+      - source_labels: [__meta_kubernetes_namespace]
+        action: replace
+        target_label: kubernetes_namespace
+      - source_labels: [__meta_kubernetes_pod_name]
+        action: replace
+        target_label: kubernetes_pod_name

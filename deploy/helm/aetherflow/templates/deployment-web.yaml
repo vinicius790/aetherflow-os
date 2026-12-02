@@ -1,0 +1,65 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "aetherflow.fullname" . }}-web
+  labels:
+    {{- include "aetherflow.labels" . | nindent 4 }}
+    app.kubernetes.io/component: web
+spec:
+  replicas: {{ .Values.web.replicaCount }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ include "aetherflow.name" . }}
+      app.kubernetes.io/instance: {{ .Release.Name }}
+      app.kubernetes.io/component: web
+  template:
+    metadata:
+      labels:
+        {{- include "aetherflow.labels" . | nindent 8 }}
+        app.kubernetes.io/component: web
+    spec:
+      containers:
+        - name: web
+          image: "{{ .Values.web.image.repository }}:{{ .Values.web.image.tag | default .Chart.AppVersion }}"
+          imagePullPolicy: {{ .Values.web.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: 80
+              protocol: TCP
+          readinessProbe:
+            httpGet:
+              path: {{ .Values.web.probes.path }}
+              port: http
+            initialDelaySeconds: {{ .Values.web.probes.initialDelaySeconds }}
+            periodSeconds: {{ .Values.web.probes.periodSeconds }}
+            timeoutSeconds: {{ .Values.web.probes.timeoutSeconds }}
+            failureThreshold: {{ .Values.web.probes.failureThreshold }}
+          livenessProbe:
+            httpGet:
+              path: {{ .Values.web.probes.path }}
+              port: http
+            initialDelaySeconds: {{ .Values.web.probes.initialDelaySeconds }}
+            periodSeconds: {{ .Values.web.probes.periodSeconds }}
+            timeoutSeconds: {{ .Values.web.probes.timeoutSeconds }}
+            failureThreshold: {{ .Values.web.probes.failureThreshold }}
+          resources:
+            {{- toYaml .Values.web.resources | nindent 12 }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "aetherflow.fullname" . }}-web
+  labels:
+    {{- include "aetherflow.labels" . | nindent 4 }}
+    app.kubernetes.io/component: web
+spec:
+  type: {{ .Values.web.service.type }}
+  ports:
+    - name: http
+      port: {{ .Values.web.service.port }}
+      targetPort: http
+      protocol: TCP
+  selector:
+    app.kubernetes.io/name: {{ include "aetherflow.name" . }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/component: web

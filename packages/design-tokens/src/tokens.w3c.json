@@ -1,0 +1,361 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "$description": "AetherFlow Tri-Modal Design System tokens (W3C Design Tokens format): skeuo-atelier, v29-pearl, oceanic-glass, ASHRAE/CFD thermal scales, and typography.",
+  "themes": {
+    "v29-pearl": {
+      "$description": "Editorial light-first pearl surface mode (Ref: BCB55635)",
+      "color": {
+        "bgCanvas": { "$value": "#f3f4f6", "$type": "color" },
+        "bgSurface": { "$value": "#ffffff", "$type": "color" },
+        "bgSurfaceAlt": { "$value": "#f8fafc", "$type": "color" },
+        "bgSurfaceRecessed": { "$value": "#eef0f4", "$type": "color" },
+        "bgDock": { "$value": "#18181b", "$type": "color" },
+        "bgSidebar": { "$value": "rgba(255, 255, 255, 0.88)", "$type": "color" },
+        "bgSidebarBorder": { "$value": "rgba(15, 23, 42, 0.09)", "$type": "color" },
+        "textPrimary": { "$value": "#0f172a", "$type": "color" },
+        "textSecondary": { "$value": "#475569", "$type": "color" },
+        "textMuted": { "$value": "#64748b", "$type": "color" },
+        "textOnAccent": { "$value": "#ffffff", "$type": "color" },
+        "accent": { "$value": "#ff5d4d", "$type": "color" },
+        "accentStrong": { "$value": "#e14232", "$type": "color" },
+        "accentSoft": { "$value": "rgba(255, 93, 77, 0.13)", "$type": "color" },
+        "success": { "$value": "#10b981", "$type": "color" },
+        "warning": { "$value": "#f59e0b", "$type": "color" },
+        "danger": { "$value": "#ef4444", "$type": "color" },
+        "borderSubtle": { "$value": "#e5e7eb", "$type": "color" },
+        "borderSpecular": { "$value": "rgba(255, 255, 255, 0.9)", "$type": "color" },
+        "shimmerFrom": { "$value": "rgba(226, 232, 240, 0.45)", "$type": "color" },
+        "shimmerMid": { "$value": "rgba(255, 255, 255, 0.95)", "$type": "color" }
+      },
+      "dimension": {
+        "radiusCard": { "$value": "18px", "$type": "dimension" },
+        "backdropBlur": { "$value": "16px", "$type": "dimension" }
+      },
+      "shadow": {
+        "card": {
+          "$value": [
+            { "offsetX": "0px", "offsetY": "1px", "blur": "3px", "spread": "0px", "color": "rgba(15, 23, 42, 0.06)" },
+            { "offsetX": "0px", "offsetY": "10px", "blur": "28px", "spread": "-6px", "color": "rgba(15, 23, 42, 0.06)" }
+          ],
+          "$type": "shadow"
+        },
+        "cardHover": {
+          "$value": [
+            { "offsetX": "0px", "offsetY": "6px", "blur": "18px", "spread": "0px", "color": "rgba(15, 23, 42, 0.09)" },
+            { "offsetX": "0px", "offsetY": "16px", "blur": "36px", "spread": "-8px", "color": "rgba(255, 93, 77, 0.12)" }
+          ],
+          "$type": "shadow"
+        },
+        "inset": {
+          "$value": { "offsetX": "0px", "offsetY": "2px", "blur": "4px", "spread": "0px", "color": "rgba(15, 23, 42, 0.07)", "inset": true },
+          "$type": "shadow"
+        }
+      }
+    },
+    "skeuo-atelier": {
+      "$description": "Tactile warm mineral skeuomorphic mode with convex bevels and concave troughs (Ref: 0A953023)",
+      "color": {
+        "bgCanvas": { "$value": "#ddd6cc", "$type": "color" },
+        "bgSurfaceStart": { "$value": "#eee9e1", "$type": "color" },
+        "bgSurfaceEnd": { "$value": "#dcd4c8", "$type": "color" },
+        "bgSurfaceAlt": { "$value": "#e6dfd5", "$type": "color" },
+        "bgSurfaceRecessed": { "$value": "#cfc6b9", "$type": "color" },
+        "bgDock": { "$value": "#24211e", "$type": "color" },
+        "bgSidebarStart": { "$value": "rgba(42, 38, 34, 0.92)", "$type": "color" },
+        "bgSidebarEnd": { "$value": "rgba(28, 25, 22, 0.94)", "$type": "color" },
+        "bgSidebarBorder": { "$value": "rgba(255, 255, 255, 0.18)", "$type": "color" },
+        "textPrimary": { "$value": "#1f1c18", "$type": "color" },
+        "textSecondary": { "$value": "#5c5348", "$type": "color" },
+        "textMuted": { "$value": "#786e61", "$type": "color" },
+        "textOnAccent": { "$value": "#ffffff", "$type": "color" },
+        "accent": { "$value": "#10b981", "$type": "color" },
+        "accentStrong": { "$value": "#059669", "$type": "color" },
+        "accentSoft": { "$value": "rgba(16, 185, 129, 0.17)", "$type": "color" },
+        "success": { "$value": "#059669", "$type": "color" },
+        "warning": { "$value": "#d97706", "$type": "color" },
+        "danger": { "$value": "#dc2626", "$type": "color" },
+        "borderSubtle": { "$value": "rgba(255, 255, 255, 0.65)", "$type": "color" },
+        "borderSpecular": { "$value": "rgba(255, 255, 255, 0.85)", "$type": "color" },
+        "highlightSpecular": { "$value": "rgba(255, 255, 255, 0.78)", "$type": "color" },
+        "ambientShadow": { "$value": "rgba(45, 38, 28, 0.2)", "$type": "color" },
+        "shimmerFrom": { "$value": "rgba(208, 199, 187, 0.55)", "$type": "color" },
+        "shimmerMid": { "$value": "rgba(248, 244, 238, 0.9)", "$type": "color" }
+      },
+      "dimension": {
+        "radiusCard": { "$value": "24px", "$type": "dimension" },
+        "backdropBlur": { "$value": "18px", "$type": "dimension" }
+      },
+      "shadow": {
+        "card": {
+          "$value": [
+            { "offsetX": "-7px", "offsetY": "-7px", "blur": "16px", "spread": "0px", "color": "rgba(255, 255, 255, 0.68)" },
+            { "offsetX": "9px", "offsetY": "11px", "blur": "22px", "spread": "0px", "color": "rgba(45, 38, 28, 0.16)" },
+            { "offsetX": "0px", "offsetY": "1px", "blur": "1px", "spread": "0px", "color": "rgba(255, 255, 255, 0.85)", "inset": true }
+          ],
+          "$type": "shadow"
+        },
+        "cardHover": {
+          "$value": [
+            { "offsetX": "-8px", "offsetY": "-8px", "blur": "18px", "spread": "0px", "color": "rgba(255, 255, 255, 0.78)" },
+            { "offsetX": "12px", "offsetY": "14px", "blur": "28px", "spread": "0px", "color": "rgba(45, 38, 28, 0.2)" },
+            { "offsetX": "0px", "offsetY": "1px", "blur": "1px", "spread": "0px", "color": "rgba(255, 255, 255, 0.92)", "inset": true }
+          ],
+          "$type": "shadow"
+        },
+        "inset": {
+          "$value": [
+            { "offsetX": "3px", "offsetY": "3px", "blur": "7px", "spread": "0px", "color": "rgba(45, 38, 28, 0.18)", "inset": true },
+            { "offsetX": "-3px", "offsetY": "-3px", "blur": "7px", "spread": "0px", "color": "rgba(255, 255, 255, 0.72)", "inset": true }
+          ],
+          "$type": "shadow"
+        }
+      }
+    },
+    "oceanic-glass": {
+      "$description": "Deep oceanic liquid glass mode with Fresnel specular rims and refraction (Ref: DA800378 + 189F90EE)",
+      "color": {
+        "bgCanvas": { "$value": "#05131c", "$type": "color" },
+        "bgSurface": { "$value": "rgba(13, 42, 56, 0.52)", "$type": "color" },
+        "bgSurfaceAlt": { "$value": "rgba(255, 255, 255, 0.06)", "$type": "color" },
+        "bgSurfaceRecessed": { "$value": "rgba(4, 16, 24, 0.62)", "$type": "color" },
+        "bgDock": { "$value": "rgba(6, 22, 31, 0.82)", "$type": "color" },
+        "bgSidebar": { "$value": "rgba(10, 32, 44, 0.68)", "$type": "color" },
+        "bgSidebarBorder": { "$value": "rgba(148, 226, 232, 0.24)", "$type": "color" },
+        "causticTeal": { "$value": "rgba(22, 134, 156, 0.45)", "$type": "color" },
+        "causticSky": { "$value": "rgba(14, 165, 233, 0.24)", "$type": "color" },
+        "causticAbyss": { "$value": "rgba(15, 76, 92, 0.35)", "$type": "color" },
+        "textPrimary": { "$value": "#f0fdfa", "$type": "color" },
+        "textSecondary": { "$value": "rgba(204, 251, 241, 0.78)", "$type": "color" },
+        "textMuted": { "$value": "rgba(165, 243, 252, 0.58)", "$type": "color" },
+        "textOnAccent": { "$value": "#04131c", "$type": "color" },
+        "accent": { "$value": "#22d3ee", "$type": "color" },
+        "accentStrong": { "$value": "#06b6d4", "$type": "color" },
+        "accentSoft": { "$value": "rgba(34, 211, 238, 0.18)", "$type": "color" },
+        "success": { "$value": "#34d399", "$type": "color" },
+        "warning": { "$value": "#fbbf24", "$type": "color" },
+        "danger": { "$value": "#fb7185", "$type": "color" },
+        "borderSubtle": { "$value": "rgba(148, 226, 232, 0.22)", "$type": "color" },
+        "borderSpecular": { "$value": "rgba(255, 255, 255, 0.28)", "$type": "color" },
+        "specularLight": { "$value": "#a5f3fc", "$type": "color" },
+        "shimmerFrom": { "$value": "rgba(20, 62, 78, 0.5)", "$type": "color" },
+        "shimmerMid": { "$value": "rgba(103, 232, 249, 0.24)", "$type": "color" }
+      },
+      "dimension": {
+        "radiusCard": { "$value": "22px", "$type": "dimension" },
+        "backdropBlur": { "$value": "26px", "$type": "dimension" }
+      },
+      "number": {
+        "backdropSaturate": { "$value": 1.5, "$type": "number" },
+        "refractionScale": { "$value": 6, "$type": "number" },
+        "specularExponent": { "$value": 24, "$type": "number" }
+      },
+      "shadow": {
+        "card": {
+          "$value": [
+            { "offsetX": "0px", "offsetY": "20px", "blur": "44px", "spread": "0px", "color": "rgba(0, 8, 16, 0.48)" },
+            { "offsetX": "0px", "offsetY": "1px", "blur": "0px", "spread": "0px", "color": "rgba(255, 255, 255, 0.2)", "inset": true }
+          ],
+          "$type": "shadow"
+        },
+        "cardHover": {
+          "$value": [
+            { "offsetX": "0px", "offsetY": "24px", "blur": "56px", "spread": "0px", "color": "rgba(0, 14, 26, 0.62)" },
+            { "offsetX": "0px", "offsetY": "0px", "blur": "24px", "spread": "0px", "color": "rgba(34, 211, 238, 0.16)" },
+            { "offsetX": "0px", "offsetY": "1px", "blur": "0px", "spread": "0px", "color": "rgba(255, 255, 255, 0.32)", "inset": true }
+          ],
+          "$type": "shadow"
+        },
+        "inset": {
+          "$value": { "offsetX": "0px", "offsetY": "2px", "blur": "6px", "spread": "0px", "color": "rgba(0, 0, 0, 0.42)", "inset": true },
+          "$type": "shadow"
+        }
+      }
+    }
+  },
+  "thermal": {
+    "$description": "ASHRAE TC 9.9 thermal envelopes and CFD colormap scales for AetherFlow Digital Twin",
+    "ashrae": {
+      "chillerSupplySubcool": {
+        "$description": "Liquid cooling / chilled supply loop (< 18 C)",
+        "$value": "#0ea5e9",
+        "$type": "color"
+      },
+      "recommendedLow": {
+        "$description": "ASHRAE Recommended lower bound (18 C inlet)",
+        "$value": "#22d3ee",
+        "$type": "color"
+      },
+      "recommendedNominal": {
+        "$description": "ASHRAE Recommended optimal zone (18 C - 27 C)",
+        "$value": "#10b981",
+        "$type": "color"
+      },
+      "allowableA1": {
+        "$description": "ASHRAE Class A1 upper excursion (27 C - 32 C)",
+        "$value": "#a3d66c",
+        "$type": "color"
+      },
+      "allowableA2": {
+        "$description": "ASHRAE Class A2 elevated thermal load (32 C - 35 C)",
+        "$value": "#f59e0b",
+        "$type": "color"
+      },
+      "allowableA3": {
+        "$description": "ASHRAE Class A3 hotspot warning (35 C - 40 C)",
+        "$value": "#f97316",
+        "$type": "color"
+      },
+      "criticalThrottle": {
+        "$description": "Thermal throttling / HBM junction critical (> 40 C inlet / > 82 C HBM)",
+        "$value": "#ef4444",
+        "$type": "color"
+      },
+      "thresholdsCelsius": {
+        "recommendedMin": { "$value": 18, "$type": "number" },
+        "recommendedMax": { "$value": 27, "$type": "number" },
+        "allowableA1Max": { "$value": 32, "$type": "number" },
+        "allowableA2Max": { "$value": 35, "$type": "number" },
+        "criticalHbmJunction": { "$value": 82, "$type": "number" }
+      }
+    },
+    "cfd": {
+      "colormaps": {
+        "thermal": {
+          "$description": "Default CFD thermal gradient stops aligned with engines/cfd/colormaps.ts",
+          "stop0": { "$value": "#34a853", "$type": "color" },
+          "stop35": { "$value": "#a3d66c", "$type": "color" },
+          "stop55": { "$value": "#fbe072", "$type": "color" },
+          "stop78": { "$value": "#f5985c", "$type": "color" },
+          "stop100": { "$value": "#e44c4c", "$type": "color" },
+          "gradient": {
+            "$value": [
+              { "color": "#34a853", "position": 0 },
+              { "color": "#a3d66c", "position": 0.35 },
+              { "color": "#fbe072", "position": 0.55 },
+              { "color": "#f5985c", "position": 0.78 },
+              { "color": "#e44c4c", "position": 1 }
+            ],
+            "$type": "gradient"
+          }
+        },
+        "divergingRdWhBu": {
+          "$description": "Diverging Red-White-Blue thermal delta scale",
+          "stop0": { "$value": "#3872b8", "$type": "color" },
+          "stop25": { "$value": "#86b2de", "$type": "color" },
+          "stop50": { "$value": "#f5f7fa", "$type": "color" },
+          "stop75": { "$value": "#ee968c", "$type": "color" },
+          "stop100": { "$value": "#d64448", "$type": "color" },
+          "gradient": {
+            "$value": [
+              { "color": "#3872b8", "position": 0 },
+              { "color": "#86b2de", "position": 0.25 },
+              { "color": "#f5f7fa", "position": 0.5 },
+              { "color": "#ee968c", "position": 0.75 },
+              { "color": "#d64448", "position": 1 }
+            ],
+            "$type": "gradient"
+          }
+        },
+        "viridis": {
+          "$description": "Perceptually uniform Viridis velocity/temperature scale",
+          "stop0": { "$value": "#440154", "$type": "color" },
+          "stop25": { "$value": "#3b528b", "$type": "color" },
+          "stop50": { "$value": "#21918c", "$type": "color" },
+          "stop75": { "$value": "#5ec962", "$type": "color" },
+          "stop100": { "$value": "#fde725", "$type": "color" },
+          "gradient": {
+            "$value": [
+              { "color": "#440154", "position": 0 },
+              { "color": "#3b528b", "position": 0.25 },
+              { "color": "#21918c", "position": 0.5 },
+              { "color": "#5ec962", "position": 0.75 },
+              { "color": "#fde725", "position": 1 }
+            ],
+            "$type": "gradient"
+          }
+        },
+        "inferno": {
+          "$description": "High-contrast Inferno heat-flux density scale",
+          "stop0": { "$value": "#0f0c29", "$type": "color" },
+          "stop25": { "$value": "#6a176e", "$type": "color" },
+          "stop50": { "$value": "#bc3754", "$type": "color" },
+          "stop75": { "$value": "#f98e09", "$type": "color" },
+          "stop100": { "$value": "#fcffa4", "$type": "color" },
+          "gradient": {
+            "$value": [
+              { "color": "#0f0c29", "position": 0 },
+              { "color": "#6a176e", "position": 0.25 },
+              { "color": "#bc3754", "position": 0.5 },
+              { "color": "#f98e09", "position": 0.75 },
+              { "color": "#fcffa4", "position": 1 }
+            ],
+            "$type": "gradient"
+          }
+        }
+      },
+      "airflow": {
+        "laminarNominal": { "$value": "#38bdf8", "$type": "color" },
+        "vortexRecirculation": { "$value": "#c084fc", "$type": "color" },
+        "pressurePositive": { "$value": "#2dd4bf", "$type": "color" },
+        "pressureNegative": { "$value": "#fb7185", "$type": "color" }
+      }
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "sans": {
+        "$value": ["Inter", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+        "$type": "fontFamily"
+      },
+      "display": {
+        "$value": ["Plus Jakarta Sans", "Inter", "sans-serif"],
+        "$type": "fontFamily"
+      },
+      "mono": {
+        "$value": ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"],
+        "$type": "fontFamily"
+      }
+    },
+    "fontWeight": {
+      "regular": { "$value": 400, "$type": "fontWeight" },
+      "medium": { "$value": 500, "$type": "fontWeight" },
+      "semibold": { "$value": 600, "$type": "fontWeight" },
+      "bold": { "$value": 700, "$type": "fontWeight" },
+      "extrabold": { "$value": 800, "$type": "fontWeight" }
+    },
+    "fontSize": {
+      "microTelemetry": { "$value": "10px", "$type": "dimension" },
+      "labelXs": { "$value": "11px", "$type": "dimension" },
+      "bodySm": { "$value": "12px", "$type": "dimension" },
+      "bodyMd": { "$value": "14px", "$type": "dimension" },
+      "headingSm": { "$value": "16px", "$type": "dimension" },
+      "headingMd": { "$value": "20px", "$type": "dimension" },
+      "kpiValue": { "$value": "24px", "$type": "dimension" },
+      "displayLg": { "$value": "32px", "$type": "dimension" }
+    },
+    "lineHeight": {
+      "tight": { "$value": 1.15, "$type": "number" },
+      "snug": { "$value": 1.3, "$type": "number" },
+      "normal": { "$value": 1.5, "$type": "number" }
+    },
+    "letterSpacing": {
+      "display": { "$value": "-0.025em", "$type": "dimension" },
+      "kpi": { "$value": "-0.02em", "$type": "dimension" },
+      "uppercaseLabel": { "$value": "0.08em", "$type": "dimension" },
+      "microWide": { "$value": "0.14em", "$type": "dimension" }
+    }
+  },
+  "motion": {
+    "duration": {
+      "tactilePress": { "$value": "140ms", "$type": "duration" },
+      "surfaceHover": { "$value": "260ms", "$type": "duration" },
+      "themeTransition": { "$value": "320ms", "$type": "duration" },
+      "radialWipe": { "$value": "650ms", "$type": "duration" },
+      "shimmerLoop": { "$value": "1150ms", "$type": "duration" }
+    },
+    "easing": {
+      "radialWipe": { "$value": [0.22, 1, 0.36, 1], "$type": "cubicBezier" },
+      "countUp": { "$value": [0.22, 1, 0.36, 1], "$type": "cubicBezier" }
+    }
+  }
+}

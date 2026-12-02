@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@aether/shared-types": ["../../packages/shared-types/src/index.ts"],
+      "@aether/design-tokens": ["../../packages/design-tokens/src/index.ts"],
+      "@aether/design-tokens/themes.css": ["../../packages/design-tokens/src/themes.css"]
+    }
+  },
+  "include": ["src"]
+}

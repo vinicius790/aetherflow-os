@@ -1,0 +1,72 @@
+groups:
+  - name: aetherflow-dc-twin-alerts
+    interval: 15s
+    rules:
+      - alert: AetherRackThermalCritical
+        expr: |
+          (
+            max by (rack_id, node, gpu) (aetherflow_rack_core_temp_celsius) >= 83
+          )
+          or
+          (
+            max by (rack_id, node, gpu) (aetherflow_rack_hbm_temp_celsius) >= 95
+          )
+          or
+          (
+            max by (rack_id) (aetherflow_rack_inlet_temp_celsius) > 32
+          )
+          or
+          (
+            max by (exported_pod, gpu, node) (DCGM_FI_DEV_GPU_TEMP) >= 83
+          )
+        for: 1m
+        labels:
+          severity: critical
+          domain: dc-thermal
+          standard: ashrae-tc-9.9
+        annotations:
+          summary: "Critical thermal threshold breached on rack/GPU ({{ $labels.rack_id | default $labels.node }})"
+          description: >-
+            Rack or GPU thermal telemetry exceeded ASHRAE TC 9.9 / NVIDIA GB200 NVL72 safe envelope
+            (Core >= 83°C, HBM >= 95°C, or Inlet > 32°C; current value: {{ $value }}°C).
+            DCGM hardware thermal throttling and Argo Rollouts canary gate block may be active.
+
+      - alert: AetherCFDConservationViolation
+        expr: |
+          (
+            abs(aetherflow_cfd_energy_conservation_residual_ratio) > 0.01
+          )
+          or
+          (
+            abs(aetherflow_cfd_mass_conservation_error) > 1e-4
+          )
+        for: 2m
+        labels:
+          severity: warning
+          domain: cfd-physics
+        annotations:
+          summary: "CFD FVM conservation balance violation detected ({{ $labels.preset | default \"solver\" }})"
+          description: >-
+            The 2D FVM CFD solver reported a mass or thermal energy conservation residual outside
+            accepted numerical tolerance (residual={{ $value }}). Verify boundary Dirichlet fluxes,
+            half-cell wall discretization, or Peclet number stability.
+
+      - alert: AetherSciPySolverLatencyHigh
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum by (le, instance) (
+              rate(aetherflow_scipy_solver_duration_seconds_bucket[5m])
+            )
+          ) > 2.5
+        for: 3m
+        labels:
+          severity: warning
+          domain: cfd-api
+          service: aetherflow-api
+        annotations:
+          summary: "High p95 latency in SciPy sparse CFD solver on {{ $labels.instance }}"
+          description: >-
+            p95 execution duration for /api/v1/cfd/solve-batch exceeded 2.5s over the last 5m
+            (current p95={{ $value | printf "%.2f" }}s). Check mesh sizes (up to 512x512),
+            CPU throttling, or HPA replica scaling for aetherflow-api.

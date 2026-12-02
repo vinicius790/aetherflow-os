@@ -1,0 +1,16 @@
+apiVersion: v2
+name: aetherflow
+description: AETHERFLOW Enterprise DC-Twin, AI-Ops, FinOps FOCUS 1.1 & Real-Time SciPy CFD Digital Twin Platform
+type: application
+version: 3.0.0
+appVersion: "3.0.0"
+keywords:
+  - aetherflow
+  - dc-twin
+  - cfd
+  - scipy
+  - finops
+  - ashrae
+  - observability
+maintainers:
+  - name: AETHERFLOW Platform Engineering

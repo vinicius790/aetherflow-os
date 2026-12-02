@@ -1,0 +1,18 @@
+{
+  "name": "aetherflow-monorepo",
+  "version": "3.0.0",
+  "private": true,
+  "description": "AETHERFLOW — Enterprise IT/AI-HPC Observability, FinOps/GreenOps & Real-Time 2D CFD Thermal-Airflow Digital Twin Platform",
+  "packageManager": "pnpm@12.21.0",
+  "scripts": {
+    "dev": "pnpm --filter @aether/web dev",
+    "build": "pnpm --filter @aether/shared-types build && pnpm --filter @aether/design-tokens build && pnpm --filter @aether/web build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm --filter @aether/web test",
+    "test:watch": "pnpm --filter @aether/web test:watch",
+    "preview": "pnpm --filter @aether/web preview"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2"
+  }
+}

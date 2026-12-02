@@ -1,0 +1,83 @@
+nameOverride: ""
+fullnameOverride: ""
+
+global:
+  environment: production
+
+api:
+  replicaCount: 2
+  image:
+    repository: ghcr.io/aetherflow/aetherflow-api
+    tag: "3.0.0"
+    pullPolicy: IfNotPresent
+  service:
+    type: ClusterIP
+    port: 8000
+  env:
+    AETHERFLOW_ENV: production
+    TIMESCALEDB_HOST: aetherflow-timescaledb
+    TIMESCALEDB_PORT: "5432"
+    TIMESCALEDB_DB: aetherflow
+    REDIS_HOST: aetherflow-redis
+    REDIS_PORT: "6379"
+    OMP_NUM_THREADS: "2"
+    OPENBLAS_NUM_THREADS: "2"
+  probes:
+    readinessPath: /healthz/ready
+    livenessPath: /healthz/ready
+    initialDelaySeconds: 10
+    periodSeconds: 10
+    timeoutSeconds: 3
+    failureThreshold: 3
+  resources:
+    requests:
+      cpu: 500m
+      memory: 1Gi
+    limits:
+      cpu: 2000m
+      memory: 4Gi
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 12
+    targetCPUUtilizationPercentage: 70
+    targetMemoryUtilizationPercentage: 80
+  podAnnotations:
+    prometheus.io/scrape: "true"
+    prometheus.io/port: "8000"
+    prometheus.io/path: "/metrics"
+
+web:
+  replicaCount: 2
+  image:
+    repository: ghcr.io/aetherflow/aetherflow-web
+    tag: "3.0.0"
+    pullPolicy: IfNotPresent
+  service:
+    type: ClusterIP
+    port: 80
+  probes:
+    path: /
+    initialDelaySeconds: 5
+    periodSeconds: 10
+    timeoutSeconds: 2
+    failureThreshold: 3
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+ingress:
+  enabled: true
+  className: nginx
+  host: aetherflow.local
+  tls:
+    enabled: false
+    secretName: aetherflow-tls
+  websocketTimeoutSeconds: 3600
+  coopPolicy: same-origin
+  coepPolicy: require-corp
+  annotations: {}

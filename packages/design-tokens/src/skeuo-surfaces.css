@@ -1,0 +1,252 @@
+/* ============================================================================
+   AETHERFLOW SKEUOMORPHIC SURFACES (Ref: 0A953023 Skeuomorphism Dashboard)
+   Convex pillows, concave troughs/channels, tactile detent buttons & chamfers
+   ============================================================================ */
+
+:root {
+  --skeuo-light-edge: rgba(255, 255, 255, 0.78);
+  --skeuo-dark-edge: rgba(15, 23, 42, 0.14);
+  --skeuo-convex-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(236, 240, 245, 0.92) 100%);
+  --skeuo-concave-bg: #eef0f4;
+  --skeuo-chamfer-highlight: rgba(255, 255, 255, 0.92);
+  --skeuo-chamfer-shade: rgba(15, 23, 42, 0.12);
+}
+
+[data-theme="skeuo-atelier"] {
+  --skeuo-light-edge: rgba(255, 255, 255, 0.74);
+  --skeuo-dark-edge: rgba(45, 38, 28, 0.2);
+  --skeuo-convex-bg: linear-gradient(145deg, #f2ede6 0%, #dcd4c7 100%);
+  --skeuo-concave-bg: linear-gradient(145deg, #c7bdb0 0%, #d8d0c4 100%);
+  --skeuo-chamfer-highlight: rgba(255, 252, 246, 0.88);
+  --skeuo-chamfer-shade: rgba(45, 38, 28, 0.24);
+}
+
+[data-theme="oceanic-glass"] {
+  --skeuo-light-edge: rgba(165, 243, 252, 0.22);
+  --skeuo-dark-edge: rgba(0, 8, 16, 0.56);
+  --skeuo-convex-bg: linear-gradient(145deg, rgba(20, 62, 78, 0.68) 0%, rgba(8, 28, 40, 0.78) 100%);
+  --skeuo-concave-bg: linear-gradient(145deg, rgba(3, 12, 19, 0.82) 0%, rgba(10, 32, 46, 0.72) 100%);
+  --skeuo-chamfer-highlight: rgba(165, 243, 252, 0.34);
+  --skeuo-chamfer-shade: rgba(0, 6, 12, 0.65);
+}
+
+/* Superfície convexa elevada (Ref: 0A953023 Stat Shells & Goal Cards) */
+.skeuo-convex {
+  background: var(--skeuo-convex-bg);
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.65));
+  border-radius: var(--radius-card, 22px);
+  box-shadow:
+    -6px -6px 14px var(--skeuo-light-edge),
+    8px 10px 20px var(--skeuo-dark-edge),
+    inset 0 1px 1px var(--skeuo-chamfer-highlight);
+  transition:
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease;
+}
+
+.skeuo-convex-elevated {
+  background: var(--skeuo-convex-bg);
+  border: 1px solid var(--border-specular, rgba(255, 255, 255, 0.85));
+  border-radius: var(--radius-card, 24px);
+  box-shadow:
+    -9px -9px 20px var(--skeuo-light-edge),
+    12px 15px 28px var(--skeuo-dark-edge),
+    inset 0 1.5px 1px var(--skeuo-chamfer-highlight),
+    inset 0 -1px 1px var(--skeuo-chamfer-shade);
+}
+
+.skeuo-convex-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    -8px -8px 18px var(--skeuo-light-edge),
+    12px 14px 26px var(--skeuo-dark-edge),
+    inset 0 1px 1px var(--skeuo-chamfer-highlight);
+}
+
+/* Canaletas côncavas e cavidades de instrumentos (Ref: 0A953023 Switch Tracks & Wells) */
+.skeuo-concave,
+.skeuo-trough {
+  background: var(--skeuo-concave-bg);
+  border: 1px solid var(--skeuo-chamfer-shade);
+  box-shadow:
+    inset 3px 3px 7px var(--skeuo-dark-edge),
+    inset -3px -3px 7px var(--skeuo-light-edge),
+    0 1px 0 var(--skeuo-chamfer-highlight);
+}
+
+.skeuo-trough {
+  border-radius: 9999px;
+}
+
+.skeuo-well {
+  background: var(--skeuo-concave-bg);
+  border-radius: 16px;
+  border: 1px solid var(--skeuo-chamfer-shade);
+  box-shadow:
+    inset 4px 4px 10px var(--skeuo-dark-edge),
+    inset -3px -3px 8px var(--skeuo-light-edge),
+    0 1px 0 var(--skeuo-chamfer-highlight);
+}
+
+/* Moldura circular rebaixada para anéis de progresso e manômetros */
+.skeuo-gauge-bezel {
+  position: relative;
+  border-radius: 9999px;
+  background: var(--skeuo-concave-bg);
+  box-shadow:
+    inset 4px 4px 9px var(--skeuo-dark-edge),
+    inset -4px -4px 9px var(--skeuo-light-edge),
+    0 1px 1px var(--skeuo-chamfer-highlight);
+}
+
+/* Botões táteis físicos com detente de pressionamento (Press-in Detent) */
+.skeuo-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 14px;
+  background: var(--skeuo-convex-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.65));
+  box-shadow:
+    -3px -3px 8px var(--skeuo-light-edge),
+    4px 5px 10px var(--skeuo-dark-edge),
+    inset 0 1px 0 var(--skeuo-chamfer-highlight),
+    inset 0 -1px 0 var(--skeuo-chamfer-shade);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 160ms ease;
+}
+
+.skeuo-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow:
+    -4px -4px 10px var(--skeuo-light-edge),
+    6px 7px 14px var(--skeuo-dark-edge),
+    inset 0 1px 0 var(--skeuo-chamfer-highlight);
+}
+
+.skeuo-btn:active:not(:disabled),
+.skeuo-btn[aria-pressed="true"] {
+  transform: translateY(1px);
+  box-shadow:
+    inset 3px 3px 6px var(--skeuo-dark-edge),
+    inset -2px -2px 5px var(--skeuo-light-edge);
+}
+
+.skeuo-btn:focus-visible {
+  outline: 2px solid var(--accent, #10b981);
+  outline-offset: 2px;
+}
+
+.skeuo-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.skeuo-btn-accent {
+  background: linear-gradient(160deg, var(--accent, #10b981) 0%, var(--accent-strong, #059669) 100%);
+  color: var(--text-on-accent, #ffffff);
+  border-color: rgba(255, 255, 255, 0.26);
+  box-shadow:
+    0 6px 14px -3px var(--accent-soft, rgba(16, 185, 129, 0.35)),
+    0 2px 5px var(--skeuo-dark-edge),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.18);
+}
+
+.skeuo-btn-accent:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+
+.skeuo-btn-accent:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 3px 7px rgba(0, 0, 0, 0.28),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Chanfros usinados (Machined Chamfer & Bevel Rim) */
+.skeuo-chamfer {
+  position: relative;
+  border: 1px solid var(--skeuo-chamfer-shade);
+  box-shadow:
+    inset 0 1px 0 var(--skeuo-chamfer-highlight),
+    inset 1px 0 0 var(--skeuo-chamfer-highlight),
+    inset 0 -1.5px 0 var(--skeuo-chamfer-shade),
+    inset -1px 0 0 var(--skeuo-chamfer-shade),
+    0 8px 20px -6px var(--skeuo-dark-edge);
+}
+
+.skeuo-chamfer-bezel {
+  padding: 3px;
+  border-radius: calc(var(--radius-card, 22px) + 3px);
+  background: linear-gradient(135deg, var(--skeuo-chamfer-highlight) 0%, var(--skeuo-chamfer-shade) 100%);
+  box-shadow:
+    -4px -4px 10px var(--skeuo-light-edge),
+    6px 8px 16px var(--skeuo-dark-edge);
+}
+
+.skeuo-chamfer-bezel > .skeuo-chamfer-core {
+  border-radius: var(--radius-card, 22px);
+  background: var(--skeuo-convex-bg);
+  box-shadow: inset 0 1px 2px var(--skeuo-chamfer-shade);
+}
+
+/* Switch físico completo em CSS puro */
+.skeuo-switch-track {
+  background: var(--skeuo-concave-bg);
+  border-radius: 9999px;
+  box-shadow:
+    inset 2px 3px 6px var(--skeuo-dark-edge),
+    inset -2px -2px 5px var(--skeuo-light-edge);
+  transition: background 200ms ease, box-shadow 200ms ease;
+}
+
+.skeuo-switch-track[data-checked="true"] {
+  background: linear-gradient(160deg, var(--accent, #10b981) 0%, var(--accent-strong, #059669) 100%);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.3),
+    0 0 10px var(--accent-soft, rgba(16, 185, 129, 0.25));
+}
+
+.skeuo-switch-thumb {
+  border-radius: 9999px;
+  background: linear-gradient(145deg, #ffffff 0%, #e5e7eb 100%);
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Dock flutuante hardware (Ref: 0A953023 Bottom Pill Dock) */
+.skeuo-hardware-dock {
+  background: linear-gradient(180deg, rgba(40, 37, 34, 0.94) 0%, rgba(22, 20, 18, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.34),
+    0 2px 6px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeuo-convex,
+  .skeuo-btn,
+  .skeuo-switch-track {
+    transition: none !important;
+  }
+  .skeuo-convex-interactive:hover,
+  .skeuo-btn:hover:not(:disabled),
+  .skeuo-btn:active:not(:disabled) {
+    transform: none !important;
+  }
+}

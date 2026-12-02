@@ -1,0 +1,6 @@
+packages:
+  - "packages/*"
+  - "apps/web"
+storeDir: "C:/Users/Dell/AppData/Local/pnpm/store"
+packageImportMethod: copy
+nodeLinker: hoisted

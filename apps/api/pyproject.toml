@@ -1,0 +1,18 @@
+[project]
+name = "aetherflow-api"
+version = "3.0.0"
+description = "AETHERFLOW Enterprise Backend: FastAPI, SciPy Sparse CFD Batch Solver, DCGM/Redfish/Modbus & FinOps FOCUS 1.1/SCI"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic>=2.10.0",
+    "numpy>=2.1.0",
+    "scipy>=1.14.0",
+    "httpx>=0.28.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+]

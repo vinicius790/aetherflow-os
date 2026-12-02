@@ -1,0 +1,14 @@
+node_modules
+dist
+build
+.turbo
+.vite
+.venv
+__pycache__
+*.pyc
+target
+pkg
+.env.local
+coverage
+playwright-report
+test-results

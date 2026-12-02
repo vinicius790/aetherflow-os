@@ -1,0 +1,29 @@
+name: AETHERFLOW CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  web-physics-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - working-directory: apps/web
+        run: |
+          npm install
+          npm run typecheck
+          npm test
+          npm run build
+
+  api-scipy-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - working-directory: apps/api
+        run: uv run --with fastapi --with scipy --with numpy --with httpx --with pytest pytest
